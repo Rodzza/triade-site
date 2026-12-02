@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import type { ReactNode } from "react";
 import treinamentoImg from "../assets/treinamento-rcp.jpg";
 import predialImg from "../assets/predial.jpg";
 import { site, whatsappLink } from "../lib/site";
+import { CtaButton } from "../components/site/CtaButton";
+import { SiteFooter } from "../components/site/SiteFooter";
+import { SiteHeader } from "../components/site/SiteHeader";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -64,63 +66,11 @@ const etapas = [
   { titulo: "Você fecha como preferir", texto: "Pelo WhatsApp ou em uma reunião presencial." },
 ];
 
-function Logo() {
-  return (
-    <div className="flex items-center gap-3">
-      <svg viewBox="0 0 40 36" className="h-8 w-9 shrink-0 text-primary" aria-hidden="true">
-        <path d="M20 0 40 36H0Z" fill="currentColor" />
-        <path d="M20 13 29 30H11Z" className="fill-ink" />
-      </svg>
-      <span className="font-display text-xl font-black tracking-[0.12em]">TRÍADE</span>
-    </div>
-  );
-}
-
-function CtaButton({
-  href,
-  children,
-  variant = "primary",
-}: {
-  href: string | null;
-  children: ReactNode;
-  variant?: "primary" | "outline";
-}) {
-  const base =
-    "inline-flex items-center justify-center gap-2 rounded-sm px-6 py-4 font-display text-sm font-bold uppercase tracking-wider transition-colors";
-  const styles =
-    variant === "primary"
-      ? "bg-primary text-primary-foreground hover:bg-primary/90"
-      : "border border-current hover:bg-primary hover:border-primary hover:text-primary-foreground";
-  if (!href) {
-    return (
-      <span className={`${base} ${styles} cursor-not-allowed opacity-60`} aria-disabled="true">
-        {children} <span className="text-xs normal-case tracking-normal">(em breve)</span>
-      </span>
-    );
-  }
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={`${base} ${styles}`}>
-      {children}
-    </a>
-  );
-}
-
 function Index() {
   const wa = whatsappLink(WA_MSG);
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
-      {/* Topo */}
-      <header className="bg-ink text-ink-foreground">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5">
-          <Logo />
-          <a
-            href="#trecho"
-            className="hidden font-display text-xs font-bold uppercase tracking-wider text-ink-muted hover:text-ink-foreground sm:inline"
-          >
-            Ver o trecho do treinamento
-          </a>
-        </div>
-      </header>
+      <SiteHeader />
 
       {/* Promessa */}
       <section className="relative overflow-hidden bg-ink text-ink-foreground">
@@ -281,12 +231,7 @@ function Index() {
         </div>
       </section>
 
-      <footer className="border-t border-ink-border bg-ink text-ink-foreground">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-8 sm:flex-row sm:items-center sm:justify-between">
-          <Logo />
-          <p className="text-sm text-ink-muted">Mais do que projetos, prevenção em cada detalhe.</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
