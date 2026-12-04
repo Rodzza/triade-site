@@ -22,6 +22,7 @@ export const Route = createFileRoute("/certificacoes")({
       intro="Certificações em segurança do trabalho e primeiros socorros, e certificações prediais para edificações."
       itens={certificacoes}
       mensagemWhatsapp="Olá! Vi as certificações no site da Tríade e quero saber mais."
+      layout="horizontal"
     />
   ),
 });
