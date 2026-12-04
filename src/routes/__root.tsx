@@ -109,10 +109,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+// Esconde os elementos animados antes da primeira pintura (ver styles.css). Se o
+// JavaScript do site não assumir em 4s, mostra tudo para nunca deixar a página vazia.
+const animGateScript = `(function(){try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.classList.add("js-anim");setTimeout(function(){if(!d.classList.contains("anim-ready"))d.classList.remove("js-anim")},4000)}}catch(e){}})();`;
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR">
+    // suppressHydrationWarning: o script abaixo adiciona classes ao <html> antes da hidratação.
+    <html lang="pt-BR" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: animGateScript }} />
         <HeadContent />
       </head>
       <body>

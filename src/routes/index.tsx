@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useRef } from "react";
 import treinamentoImg from "../assets/treinamento-rcp.jpg";
 import predialImg from "../assets/predial.jpg";
 import { site, whatsappLink } from "../lib/site";
 import { CtaButton } from "../components/site/CtaButton";
 import { SiteFooter } from "../components/site/SiteFooter";
 import { SiteHeader } from "../components/site/SiteHeader";
+import { useScrollAnimations } from "../lib/scroll-animations";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,7 +20,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Tríade — Mais do que projetos, prevenção em cada detalhe" },
       {
         property: "og:description",
-        content: "Veja um trecho do treinamento antes de decidir. Atendimento em Belém e Ananindeua.",
+        content:
+          "Veja um trecho do treinamento antes de decidir. Atendimento em Belém e Ananindeua.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -32,7 +35,8 @@ const WA_MSG = "Olá! Vi o trecho do treinamento no site da Tríade e quero sabe
 const servicos = [
   {
     titulo: "Segurança do trabalho e primeiros socorros",
-    texto: "Certificações de segurança e primeiros socorros no trabalho, com acompanhamento da empresa.",
+    texto:
+      "Certificações de segurança e primeiros socorros no trabalho, com acompanhamento da empresa.",
   },
   {
     titulo: "Treinamentos",
@@ -60,16 +64,24 @@ const passosRcp = [
 ];
 
 const etapas = [
-  { titulo: "Você vê", texto: "Assiste a um trecho do treinamento e avalia a qualidade por conta própria." },
+  {
+    titulo: "Você vê",
+    texto: "Assiste a um trecho do treinamento e avalia a qualidade por conta própria.",
+  },
   { titulo: "Você conta o que precisa", texto: "Preenche um formulário rápido com a sua demanda." },
-  { titulo: "Você recebe o orçamento", texto: "Um orçamento sob medida, com o preço apresentado ao final." },
+  {
+    titulo: "Você recebe o orçamento",
+    texto: "Um orçamento sob medida, com o preço apresentado ao final.",
+  },
   { titulo: "Você fecha como preferir", texto: "Pelo WhatsApp ou em uma reunião presencial." },
 ];
 
 function Index() {
   const wa = whatsappLink(WA_MSG);
+  const pageRef = useRef<HTMLDivElement>(null);
+  useScrollAnimations(pageRef);
   return (
-    <div className="min-h-screen bg-background font-sans text-foreground">
+    <div ref={pageRef} className="min-h-screen bg-background font-sans text-foreground">
       <SiteHeader />
 
       {/* Promessa */}
@@ -79,18 +91,21 @@ function Index() {
           alt="Treinamento de reanimação cardiopulmonar com manequim"
           className="absolute inset-0 h-full w-full object-cover opacity-35"
           fetchPriority="high"
+          data-parallax
         />
         <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/85 to-transparent" />
-        <div className="relative mx-auto max-w-6xl px-6 py-24 md:py-32">
+        <div className="relative mx-auto max-w-6xl px-6 py-24 md:py-32" data-reveal-stagger>
           <p className="font-display text-xs font-bold uppercase tracking-[0.25em] text-primary">
             Belém e Ananindeua
           </p>
           <h1 className="mt-5 max-w-3xl font-display text-4xl font-black uppercase leading-[1.05] md:text-6xl">
-            Veja como treinamos antes de <span className="text-primary">decidir qualquer coisa.</span>
+            Veja como treinamos antes de{" "}
+            <span className="text-primary">decidir qualquer coisa.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-ink-muted">
-            Assista a um trecho do nosso treinamento básico de primeiros socorros. Se fizer sentido para a
-            sua empresa ou o seu imóvel, conte o que você precisa e receba um orçamento sob medida.
+            Assista a um trecho do nosso treinamento básico de primeiros socorros. Se fizer sentido
+            para a sua empresa ou o seu imóvel, conte o que você precisa e receba um orçamento sob
+            medida.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <a
@@ -100,17 +115,30 @@ function Index() {
               Ver o trecho do treinamento
             </a>
           </div>
-          <p className="mt-6 text-sm text-ink-muted">Sem compromisso · Resposta em até 24h</p>
+          <p className="mt-6 inline-flex rounded-full bg-ink-surface/80 px-4 py-2 text-sm text-ink-muted shadow-surface backdrop-blur-sm">
+            Sem compromisso · Resposta em até 24h
+          </p>
         </div>
       </section>
 
       {/* Serviços */}
       <section className="mx-auto max-w-6xl px-6 py-20">
-        <p className="font-display text-xs font-bold uppercase tracking-[0.25em] text-primary">O que fazemos</p>
-        <h2 className="mt-3 max-w-2xl font-display text-3xl font-extrabold uppercase md:text-4xl">
+        <p
+          data-reveal
+          className="font-display text-xs font-bold uppercase tracking-[0.25em] text-primary"
+        >
+          O que fazemos
+        </p>
+        <h2
+          data-reveal
+          className="mt-3 max-w-2xl font-display text-3xl font-extrabold uppercase md:text-4xl"
+        >
           Arquitetura, engenharia, prevenção e sistemas contra incêndio e pânico
         </h2>
-        <div className="mt-12 grid gap-px overflow-hidden rounded-sm border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          data-reveal-stagger
+          className="mt-12 grid gap-px overflow-hidden rounded-sm border bg-border sm:grid-cols-2 lg:grid-cols-3"
+        >
           {servicos.map((s) => (
             <div key={s.titulo} className="bg-card p-7">
               <div className="h-1 w-10 bg-primary" />
@@ -132,26 +160,35 @@ function Index() {
       {/* Amostra do material */}
       <section id="trecho" className="scroll-mt-4 bg-ink text-ink-foreground">
         <div className="mx-auto max-w-6xl px-6 py-20">
-          <p className="font-display text-xs font-bold uppercase tracking-[0.25em] text-primary">
+          <p
+            data-reveal
+            className="font-display text-xs font-bold uppercase tracking-[0.25em] text-primary"
+          >
             Trecho do treinamento
           </p>
-          <h2 className="mt-3 max-w-2xl font-display text-3xl font-extrabold uppercase md:text-4xl">
+          <h2
+            data-reveal
+            className="mt-3 max-w-2xl font-display text-3xl font-extrabold uppercase md:text-4xl"
+          >
             Primeiros socorros: os passos da RCP
           </h2>
-          <p className="mt-4 max-w-2xl text-ink-muted">
-            A RCP (reanimação cardiopulmonar) é simples, pode ser aprendida e aumenta muito as chances de
-            sobrevivência em casos de parada cardiorrespiratória.
+          <p data-reveal className="mt-4 max-w-2xl text-ink-muted">
+            A RCP (reanimação cardiopulmonar) é simples, pode ser aprendida e aumenta muito as
+            chances de sobrevivência em casos de parada cardiorrespiratória.
           </p>
-          <ol className="mt-12 grid gap-px overflow-hidden rounded-sm bg-ink-border sm:grid-cols-2 lg:grid-cols-4">
+          <ol data-reveal-stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {passosRcp.map((p) => (
-              <li key={p.n} className="bg-ink p-7">
+              <li
+                key={p.n}
+                className="rounded-md bg-ink-surface p-7 shadow-surface transition-[background-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:bg-ink-raised hover:shadow-raised"
+              >
                 <span className="font-display text-4xl font-black text-primary">{p.n}</span>
                 <h3 className="mt-4 font-display text-lg font-bold uppercase">{p.titulo}</h3>
                 <p className="mt-1 text-ink-muted">{p.texto}</p>
               </li>
             ))}
           </ol>
-          <p className="mt-8 text-sm text-ink-muted">
+          <p data-reveal className="mt-8 text-sm text-ink-muted">
             Este é só um trecho. O treinamento completo é apresentado no orçamento.
           </p>
         </div>
@@ -159,14 +196,21 @@ function Index() {
 
       {/* Mecanismo */}
       <section className="mx-auto max-w-6xl px-6 py-20">
-        <p className="font-display text-xs font-bold uppercase tracking-[0.25em] text-primary">Como funciona</p>
-        <h2 className="mt-3 font-display text-3xl font-extrabold uppercase md:text-4xl">
+        <p
+          data-reveal
+          className="font-display text-xs font-bold uppercase tracking-[0.25em] text-primary"
+        >
+          Como funciona
+        </p>
+        <h2 data-reveal className="mt-3 font-display text-3xl font-extrabold uppercase md:text-4xl">
           Veja antes, decida depois
         </h2>
-        <div className="mt-12 grid gap-8 md:grid-cols-4">
+        <div data-reveal-stagger className="mt-12 grid gap-8 md:grid-cols-4">
           {etapas.map((e, i) => (
             <div key={e.titulo} className="border-t-2 border-primary pt-5">
-              <span className="font-display text-sm font-bold text-muted-foreground">Passo {i + 1}</span>
+              <span className="font-display text-sm font-bold text-muted-foreground">
+                Passo {i + 1}
+              </span>
               <h3 className="mt-2 font-display text-lg font-bold">{e.titulo}</h3>
               <p className="mt-2 text-muted-foreground">{e.texto}</p>
             </div>
@@ -176,12 +220,17 @@ function Index() {
 
       {/* Prova */}
       <section className="bg-muted">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-2">
+        <div
+          data-reveal-stagger
+          className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-2"
+        >
           <div>
             <p className="font-display text-xs font-bold uppercase tracking-[0.25em] text-primary">
               Nossos trabalhos
             </p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold uppercase">Veja o que já fizemos</h2>
+            <h2 className="mt-3 font-display text-3xl font-extrabold uppercase">
+              Veja o que já fizemos
+            </h2>
             <p className="mt-4 text-muted-foreground">
               Fotos de serviços realizados e o portfólio completo no Instagram.
             </p>
@@ -205,11 +254,11 @@ function Index() {
 
       {/* Segurança + Decisão */}
       <section className="bg-ink text-ink-foreground">
-        <div className="mx-auto max-w-4xl px-6 py-24 text-center">
+        <div data-reveal-stagger className="mx-auto max-w-4xl px-6 py-24 text-center">
           <h2 className="font-display text-3xl font-black uppercase md:text-5xl">
             Fez sentido para você? <span className="text-primary">Conte o que precisa.</span>
           </h2>
-          <ul className="mx-auto mt-8 grid max-w-2xl gap-3 text-left text-ink-muted sm:grid-cols-2">
+          <ul className="mx-auto mt-10 grid max-w-2xl gap-3 rounded-md bg-ink-surface p-6 text-left text-ink-muted shadow-surface sm:grid-cols-2 sm:p-8">
             {[
               "Sem compromisso: ver o material não obriga a contratar.",
               "Resposta em até 24h pelo WhatsApp.",

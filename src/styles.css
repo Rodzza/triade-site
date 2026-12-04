@@ -66,6 +66,14 @@
   --color-ink-foreground: var(--ink-foreground);
   --color-ink-muted: var(--ink-muted);
   --color-ink-border: var(--ink-border);
+  --color-ink-surface: var(--ink-surface);
+  --color-ink-raised: var(--ink-raised);
+  /* Sombra para superfícies sobre fundo escuro: um brilho fino no topo + sombra larga
+     embaixo. Só funciona porque o card é mais claro que a página (ver --ink-surface). */
+  --shadow-surface:
+    inset 0 1px 0 0 oklch(1 0 0 / 7%), 0 12px 32px -8px oklch(0 0 0 / 70%);
+  --shadow-raised:
+    inset 0 1px 0 0 oklch(1 0 0 / 10%), 0 20px 44px -10px oklch(0 0 0 / 80%);
   --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
   --color-sidebar: var(--sidebar);
@@ -99,7 +107,16 @@
   --border: oklch(0.88 0 0);
   --input: oklch(0.88 0 0);
   --ring: oklch(0.55 0.22 27);
-  --ink: oklch(0.13 0 0);
+  /*
+   * Camadas do tema escuro: quanto mais "à frente", mais clara a superfície.
+   * Preto sobre preto esconde a sombra; com camadas mais claras ela aparece.
+   *   --ink         página / seções escuras
+   *   --ink-surface cards sobre as seções escuras
+   *   --ink-raised  elementos acima dos cards (hover, destaques)
+   */
+  --ink: oklch(0.11 0 0);
+  --ink-surface: oklch(0.19 0 0);
+  --ink-raised: oklch(0.25 0 0);
   --ink-foreground: oklch(0.97 0 0);
   --ink-muted: oklch(0.72 0 0);
   --ink-border: oklch(1 0 0 / 12%);
@@ -127,4 +144,19 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+/*
+ * Animações de scroll (src/lib/scroll-animations.ts).
+ * Um script no <head> marca o <html> com .js-anim antes da pintura, para os elementos
+ * animados já começarem escondidos e não "piscarem" antes do GSAP assumir.
+ * Sem JavaScript, ou com "reduzir movimento", nada fica escondido.
+ */
+.js-anim [data-reveal],
+.js-anim [data-reveal-stagger] > * {
+  visibility: hidden;
+}
+
+[data-hscroll-progress] {
+  transform-origin: left center;
 }
