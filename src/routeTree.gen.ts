@@ -10,7 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArquiteturaRouteImport } from './routes/arquitetura'
 import { Route as CertificacoesRouteImport } from './routes/certificacoes'
+import { Route as EngenhariaRouteImport } from './routes/engenharia'
+import { Route as SegurancaRouteImport } from './routes/seguranca'
 import { Route as TreinamentosRouteImport } from './routes/treinamentos'
 
 const IndexRoute = IndexRouteImport.update({
@@ -18,9 +21,24 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArquiteturaRoute = ArquiteturaRouteImport.update({
+  id: '/arquitetura',
+  path: '/arquitetura',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CertificacoesRoute = CertificacoesRouteImport.update({
   id: '/certificacoes',
   path: '/certificacoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EngenhariaRoute = EngenhariaRouteImport.update({
+  id: '/engenharia',
+  path: '/engenharia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SegurancaRoute = SegurancaRouteImport.update({
+  id: '/seguranca',
+  path: '/seguranca',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TreinamentosRoute = TreinamentosRouteImport.update({
@@ -31,31 +49,62 @@ const TreinamentosRoute = TreinamentosRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/arquitetura': typeof ArquiteturaRoute
   '/certificacoes': typeof CertificacoesRoute
+  '/engenharia': typeof EngenhariaRoute
+  '/seguranca': typeof SegurancaRoute
   '/treinamentos': typeof TreinamentosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/arquitetura': typeof ArquiteturaRoute
   '/certificacoes': typeof CertificacoesRoute
+  '/engenharia': typeof EngenhariaRoute
+  '/seguranca': typeof SegurancaRoute
   '/treinamentos': typeof TreinamentosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/arquitetura': typeof ArquiteturaRoute
   '/certificacoes': typeof CertificacoesRoute
+  '/engenharia': typeof EngenhariaRoute
+  '/seguranca': typeof SegurancaRoute
   '/treinamentos': typeof TreinamentosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/certificacoes' | '/treinamentos'
+  fullPaths:
+    | '/'
+    | '/arquitetura'
+    | '/certificacoes'
+    | '/engenharia'
+    | '/seguranca'
+    | '/treinamentos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/certificacoes' | '/treinamentos'
-  id: '__root__' | '/' | '/certificacoes' | '/treinamentos'
+  to:
+    | '/'
+    | '/arquitetura'
+    | '/certificacoes'
+    | '/engenharia'
+    | '/seguranca'
+    | '/treinamentos'
+  id:
+    | '__root__'
+    | '/'
+    | '/arquitetura'
+    | '/certificacoes'
+    | '/engenharia'
+    | '/seguranca'
+    | '/treinamentos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ArquiteturaRoute: typeof ArquiteturaRoute
   CertificacoesRoute: typeof CertificacoesRoute
+  EngenhariaRoute: typeof EngenhariaRoute
+  SegurancaRoute: typeof SegurancaRoute
   TreinamentosRoute: typeof TreinamentosRoute
 }
 
@@ -68,11 +117,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/arquitetura': {
+      id: '/arquitetura'
+      path: '/arquitetura'
+      fullPath: '/arquitetura'
+      preLoaderRoute: typeof ArquiteturaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/certificacoes': {
       id: '/certificacoes'
       path: '/certificacoes'
       fullPath: '/certificacoes'
       preLoaderRoute: typeof CertificacoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/engenharia': {
+      id: '/engenharia'
+      path: '/engenharia'
+      fullPath: '/engenharia'
+      preLoaderRoute: typeof EngenhariaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seguranca': {
+      id: '/seguranca'
+      path: '/seguranca'
+      fullPath: '/seguranca'
+      preLoaderRoute: typeof SegurancaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/treinamentos': {
@@ -87,7 +157,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ArquiteturaRoute: ArquiteturaRoute,
   CertificacoesRoute: CertificacoesRoute,
+  EngenhariaRoute: EngenhariaRoute,
+  SegurancaRoute: SegurancaRoute,
   TreinamentosRoute: TreinamentosRoute,
 }
 export const routeTree = rootRouteImport

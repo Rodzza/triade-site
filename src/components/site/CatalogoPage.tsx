@@ -1,8 +1,8 @@
 import { useRef } from "react";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
-import { CtaButton } from "./CtaButton";
-import { site, whatsappLink } from "../../lib/site";
+import { Link } from "@tanstack/react-router";
+import { ContatoSection } from "./ContatoSection";
 import type { ItemCatalogo } from "../../lib/catalogo";
 import { useScrollAnimations } from "../../lib/scroll-animations";
 
@@ -138,7 +138,6 @@ export function CatalogoPage({
   // "horizontal": cards em faixa com scroll horizontal fixado (usado em Certificações).
   layout?: "grade" | "horizontal";
 }) {
-  const wa = whatsappLink(mensagemWhatsapp);
   const pageRef = useRef<HTMLDivElement>(null);
   useScrollAnimations(pageRef);
   return (
@@ -148,6 +147,12 @@ export function CatalogoPage({
       <section className="bg-ink text-ink-foreground">
         <div className="mx-auto max-w-6xl px-6 py-20 md:py-24" data-reveal-stagger>
           <p className="font-display text-xs font-bold uppercase tracking-[0.25em] text-primary">
+            <Link to="/seguranca" className="text-ink-muted hover:text-ink-foreground">
+              Segurança e incêndio
+            </Link>{" "}
+            <span aria-hidden className="text-ink-muted">
+              /
+            </span>{" "}
             {sobretitulo}
           </p>
           <h1 className="mt-5 max-w-3xl font-display text-4xl font-black uppercase leading-[1.05] md:text-5xl">
@@ -174,25 +179,14 @@ export function CatalogoPage({
         </section>
       )}
 
-      <section id="contato" className="scroll-mt-4 bg-ink text-ink-foreground sm:px-6 sm:py-16">
-        <div
-          className="mx-auto max-w-4xl rounded-none bg-ink-surface px-6 py-14 text-center shadow-surface sm:rounded-md sm:px-10"
-          data-reveal-stagger
-        >
-          <h2 className="font-display text-3xl font-black uppercase md:text-4xl">
+      <ContatoSection
+        titulo={
+          <>
             Quer para a sua equipe? <span className="text-primary">Conte o que precisa.</span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-ink-muted">
-            Sem compromisso. Você recebe um orçamento sob medida, com o preço apresentado ao final.
-          </p>
-          <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-            <CtaButton href={site.formUrl}>Preencher formulário de demanda</CtaButton>
-            <CtaButton href={wa} variant="outline">
-              Falar no WhatsApp
-            </CtaButton>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+        mensagemWhatsapp={mensagemWhatsapp}
+      />
 
       <SiteFooter />
     </div>
