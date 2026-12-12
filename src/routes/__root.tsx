@@ -82,17 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Tríade — Arquitetura, Engenharia e Prevenção" },
-      {
-        name: "description",
-        content:
-          "Segurança do trabalho, primeiros socorros, arquitetura, engenharia, certificações prediais e sistemas contra incêndio e pânico em Belém e Ananindeua.",
-      },
+      { name: "description", content: "Segurança do trabalho, primeiros socorros, arquitetura, engenharia, certificações prediais e sistemas contra incêndio e pânico em Belém e Ananindeua." },
       { name: "author", content: "Tríade" },
       { property: "og:title", content: "Tríade — Arquitetura, Engenharia e Prevenção" },
-      {
-        property: "og:description",
-        content: "Prevenção, segurança e projetos em Belém e Ananindeua.",
-      },
+      { property: "og:description", content: "Prevenção, segurança e projetos em Belém e Ananindeua." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
