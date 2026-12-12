@@ -1,27 +1,35 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef } from "react";
-import treinamentoImg from "../assets/treinamento-rcp.jpg";
-import predialImg from "../assets/predial.jpg";
-import { site, whatsappLink } from "../lib/site";
+import { site } from "../lib/site";
 import { CtaButton } from "../components/site/CtaButton";
+import { ContatoSection } from "../components/site/ContatoSection";
 import { SiteFooter } from "../components/site/SiteFooter";
 import { SiteHeader } from "../components/site/SiteHeader";
+import { TituloSecao } from "../components/site/Secao";
 import { useScrollAnimations } from "../lib/scroll-animations";
+import {
+  diferenciais,
+  engenharia,
+  frentes,
+  institucional,
+  metodologia,
+  produtos,
+} from "../lib/frentes";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Tríade — Veja um trecho do nosso treinamento de primeiros socorros" },
+      { title: "Tríade — Arquitetura, engenharia, prevenção e sistemas contra incêndio" },
       {
         name: "description",
         content:
-          "Segurança do trabalho, primeiros socorros, arquitetura, engenharia, certificações prediais e sistemas contra incêndio e pânico em Belém e Ananindeua.",
+          "Engenharia, arquitetura, segurança do trabalho, sistemas contra incêndio e cursos de primeiros socorros com certificação, em Belém e Ananindeua.",
       },
-      { property: "og:title", content: "Tríade — Mais do que projetos, prevenção em cada detalhe" },
+      { property: "og:title", content: "Tríade — Mais que projetos, segurança em todas as etapas" },
       {
         property: "og:description",
         content:
-          "Veja um trecho do treinamento antes de decidir. Atendimento em Belém e Ananindeua.",
+          "Soluções técnicas integradas para proteger pessoas, patrimônios e operações. Atendimento em Belém e Ananindeua.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -30,54 +38,13 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const WA_MSG = "Olá! Vi o trecho do treinamento no site da Tríade e quero saber mais.";
-
-const servicos = [
-  {
-    titulo: "Segurança do trabalho e primeiros socorros",
-    texto:
-      "Certificações de segurança e primeiros socorros no trabalho, com acompanhamento da empresa.",
-  },
-  {
-    titulo: "Treinamentos",
-    texto: "Treinamentos para equipes sobre segurança e primeiros socorros.",
-  },
-  {
-    titulo: "Arquitetura e engenharia",
-    texto: "Serviços de arquitetura e engenharia para o seu projeto.",
-  },
-  {
-    titulo: "Certificações prediais",
-    texto: "Certificações para o seu imóvel ou edificação.",
-  },
-  {
-    titulo: "Sistemas contra incêndio e pânico",
-    texto: "Prevenção e sistemas contra incêndio e pânico.",
-  },
-];
-
-const passosRcp = [
-  { n: "01", titulo: "Reconheça", texto: "o que está acontecendo." },
-  { n: "02", titulo: "Acione", texto: "o serviço de emergência." },
-  { n: "03", titulo: "Inicie", texto: "as compressões torácicas." },
-  { n: "04", titulo: "Se possível,", texto: "faça as ventilações de resgate." },
-];
-
-const etapas = [
-  {
-    titulo: "Você vê",
-    texto: "Assiste a um trecho do treinamento e avalia a qualidade por conta própria.",
-  },
-  { titulo: "Você conta o que precisa", texto: "Preenche um formulário rápido com a sua demanda." },
-  {
-    titulo: "Você recebe o orçamento",
-    texto: "Um orçamento sob medida, com o preço apresentado ao final.",
-  },
-  { titulo: "Você fecha como preferir", texto: "Pelo WhatsApp ou em uma reunião presencial." },
+const sobre = [
+  { titulo: "Quem somos", texto: institucional.quemSomos },
+  { titulo: "Nossa visão", texto: institucional.visao },
+  { titulo: "Nosso propósito", texto: institucional.proposito },
 ];
 
 function Index() {
-  const wa = whatsappLink(WA_MSG);
   const pageRef = useRef<HTMLDivElement>(null);
   useScrollAnimations(pageRef);
   return (
@@ -87,134 +54,153 @@ function Index() {
       {/* Promessa */}
       <section className="relative overflow-hidden bg-ink text-ink-foreground">
         <img
-          src={treinamentoImg}
-          alt="Treinamento de reanimação cardiopulmonar com manequim"
-          className="absolute inset-0 h-full w-full object-cover opacity-35"
+          src={engenharia.imagem}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover opacity-30"
           fetchPriority="high"
           data-parallax
         />
-        <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/85 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/85 to-ink/40" />
         <div className="relative mx-auto max-w-6xl px-6 py-24 md:py-32" data-reveal-stagger>
           <p className="font-display text-xs font-bold uppercase tracking-[0.25em] text-primary">
-            Belém e Ananindeua
+            Planejamento · Segurança · Continuidade
           </p>
-          <h1 className="mt-5 max-w-3xl font-display text-4xl font-black uppercase leading-[1.05] md:text-6xl">
-            Veja como treinamos antes de{" "}
-            <span className="text-primary">decidir qualquer coisa.</span>
+          <h1 className="mt-5 max-w-4xl font-display text-4xl font-black uppercase leading-[1.05] md:text-6xl">
+            Arquitetura, engenharia,{" "}
+            <span className="text-primary">prevenção e sistemas contra incêndio.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-ink-muted">
-            Assista a um trecho do nosso treinamento básico de primeiros socorros. Se fizer sentido
-            para a sua empresa ou o seu imóvel, conte o que você precisa e receba um orçamento sob
-            medida.
+            Soluções técnicas integradas para proteger pessoas, patrimônios e operações em Belém e
+            Ananindeua.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <a
-              href="#trecho"
+              href="#areas"
               className="inline-flex items-center justify-center rounded-sm bg-primary px-6 py-4 font-display text-sm font-bold uppercase tracking-wider text-primary-foreground hover:bg-primary/90"
             >
-              Ver o trecho do treinamento
+              Escolha a sua área
             </a>
           </div>
           <p className="mt-6 inline-flex rounded-full bg-ink-surface/80 px-4 py-2 text-sm text-ink-muted shadow-surface backdrop-blur-sm">
-            Sem compromisso · Resposta em até 24h
+            {institucional.slogan}
           </p>
         </div>
       </section>
 
-      {/* Serviços */}
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <p
-          data-reveal
-          className="font-display text-xs font-bold uppercase tracking-[0.25em] text-primary"
-        >
-          O que fazemos
-        </p>
-        <h2
-          data-reveal
-          className="mt-3 max-w-2xl font-display text-3xl font-extrabold uppercase md:text-4xl"
-        >
-          Arquitetura, engenharia, prevenção e sistemas contra incêndio e pânico
-        </h2>
-        <div
-          data-reveal-stagger
-          className="mt-12 grid gap-px overflow-hidden rounded-sm border bg-border sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {servicos.map((s) => (
-            <div key={s.titulo} className="bg-card p-7">
-              <div className="h-1 w-10 bg-primary" />
-              <h3 className="mt-5 font-display text-lg font-bold">{s.titulo}</h3>
-              <p className="mt-2 text-muted-foreground">{s.texto}</p>
-            </div>
+      {/* As três frentes */}
+      <section id="areas" className="scroll-mt-4 mx-auto max-w-6xl px-6 py-20">
+        <TituloSecao sobretitulo="Nossas áreas">Três frentes, uma só equipe</TituloSecao>
+        <ul data-reveal-stagger className="mt-12 grid gap-4 md:grid-cols-3">
+          {frentes.map((f) => (
+            <li key={f.to}>
+              <Link
+                to={f.to}
+                className="group relative flex h-full min-h-96 flex-col justify-end overflow-hidden rounded-md bg-ink p-7 text-ink-foreground shadow-raised"
+              >
+                <img
+                  src={f.imagem}
+                  alt=""
+                  className="absolute inset-0 h-full w-full object-cover opacity-50 transition-[opacity,scale] duration-500 group-hover:scale-105 group-hover:opacity-60"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/70 to-transparent" />
+                <div className="relative">
+                  <p className="font-display text-xs font-bold uppercase tracking-[0.25em] text-primary">
+                    {f.pilar}
+                  </p>
+                  <h3 className="mt-3 font-display text-2xl font-black uppercase leading-tight">
+                    {f.nome}
+                  </h3>
+                  <p className="mt-3 text-ink-muted">{f.chamada}</p>
+                  <span className="mt-6 inline-flex font-display text-sm font-bold uppercase tracking-wider text-primary">
+                    Conhecer a área{" "}
+                    <span
+                      aria-hidden
+                      className="ml-2 transition-transform group-hover:translate-x-1"
+                    >
+                      →
+                    </span>
+                  </span>
+                </div>
+              </Link>
+            </li>
           ))}
-          <div className="relative min-h-48 bg-ink">
-            <img
-              src={predialImg}
-              alt="Corredor de edificação com extintor e sinalização de saída de emergência"
-              className="absolute inset-0 h-full w-full object-cover opacity-80"
-              loading="lazy"
-            />
+        </ul>
+      </section>
+
+      {/* Quem somos */}
+      <section className="bg-ink text-ink-foreground">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <TituloSecao sobretitulo="A Tríade">Quem somos, nossa visão, nosso propósito</TituloSecao>
+          <div data-reveal-stagger className="mt-12 grid gap-4 md:grid-cols-3">
+            {sobre.map((s) => (
+              <div key={s.titulo} className="rounded-md bg-ink-surface p-7 shadow-surface">
+                <div className="h-1 w-10 bg-primary" />
+                <h3 className="mt-5 font-display text-lg font-bold uppercase">{s.titulo}</h3>
+                <p className="mt-3 text-ink-muted">{s.texto}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Amostra do material */}
-      <section id="trecho" className="scroll-mt-4 bg-ink text-ink-foreground">
-        <div className="mx-auto max-w-6xl px-6 py-20">
-          <p
-            data-reveal
-            className="font-display text-xs font-bold uppercase tracking-[0.25em] text-primary"
-          >
-            Trecho do treinamento
-          </p>
-          <h2
-            data-reveal
-            className="mt-3 max-w-2xl font-display text-3xl font-extrabold uppercase md:text-4xl"
-          >
-            Primeiros socorros: os passos da RCP
-          </h2>
-          <p data-reveal className="mt-4 max-w-2xl text-ink-muted">
-            A RCP (reanimação cardiopulmonar) é simples, pode ser aprendida e aumenta muito as
-            chances de sobrevivência em casos de parada cardiorrespiratória.
-          </p>
-          <ol data-reveal-stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {passosRcp.map((p) => (
-              <li
-                key={p.n}
-                className="rounded-md bg-ink-surface p-7 shadow-surface transition-[background-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:bg-ink-raised hover:shadow-raised"
-              >
-                <span className="font-display text-4xl font-black text-primary">{p.n}</span>
-                <h3 className="mt-4 font-display text-lg font-bold uppercase">{p.titulo}</h3>
-                <p className="mt-1 text-ink-muted">{p.texto}</p>
-              </li>
-            ))}
-          </ol>
-          <p data-reveal className="mt-8 text-sm text-ink-muted">
-            Este é só um trecho. O treinamento completo é apresentado no orçamento.
-          </p>
+      {/* Diferenciais */}
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <TituloSecao sobretitulo="Diferenciais Tríade">
+          Por que ter um parceiro só para o projeto e a operação
+        </TituloSecao>
+        <div
+          data-reveal-stagger
+          className="mt-12 grid gap-px overflow-hidden rounded-sm border bg-border sm:grid-cols-2"
+        >
+          {diferenciais.map((d, i) => (
+            <div key={d.titulo} className="bg-card p-7">
+              <span className="font-display text-3xl font-black text-primary/25">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-3 font-display text-lg font-bold">{d.titulo}</h3>
+              <p className="mt-2 text-muted-foreground">{d.texto}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* Mecanismo */}
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <p
-          data-reveal
-          className="font-display text-xs font-bold uppercase tracking-[0.25em] text-primary"
-        >
-          Como funciona
-        </p>
-        <h2 data-reveal className="mt-3 font-display text-3xl font-extrabold uppercase md:text-4xl">
-          Veja antes, decida depois
-        </h2>
-        <div data-reveal-stagger className="mt-12 grid gap-8 md:grid-cols-4">
-          {etapas.map((e, i) => (
-            <div key={e.titulo} className="border-t-2 border-primary pt-5">
-              <span className="font-display text-sm font-bold text-muted-foreground">
-                Passo {i + 1}
-              </span>
-              <h3 className="mt-2 font-display text-lg font-bold">{e.titulo}</h3>
-              <p className="mt-2 text-muted-foreground">{e.texto}</p>
-            </div>
-          ))}
+      {/* Metodologia */}
+      <section className="bg-muted">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <TituloSecao sobretitulo="Metodologia Tríade">
+            Do diagnóstico à melhoria contínua
+          </TituloSecao>
+          <ol data-reveal-stagger className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {metodologia.map((m, i) => (
+              <li key={m.titulo} className="border-t-2 border-primary pt-5">
+                <span className="font-display text-sm font-bold text-muted-foreground">
+                  Etapa {i + 1}
+                </span>
+                <h3 className="mt-2 font-display text-lg font-bold">{m.titulo}</h3>
+                <p className="mt-2 text-muted-foreground">{m.texto}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Produtos */}
+      <section className="bg-ink text-ink-foreground">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <TituloSecao sobretitulo="Produtos Tríade">Escolha o formato de atendimento</TituloSecao>
+          <ul data-reveal-stagger className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {produtos.map((p) => (
+              <li
+                key={p.nome}
+                className="rounded-md bg-ink-surface p-7 shadow-surface transition-[background-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:bg-ink-raised hover:shadow-raised"
+              >
+                <h3 className="font-display text-lg font-bold uppercase text-primary">{p.nome}</h3>
+                <p className="mt-3">{p.texto}</p>
+                <p className="mt-3 text-sm text-ink-muted">{p.entrega}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -252,33 +238,14 @@ function Index() {
         </div>
       </section>
 
-      {/* Segurança + Decisão */}
-      <section className="bg-ink text-ink-foreground">
-        <div data-reveal-stagger className="mx-auto max-w-4xl px-6 py-24 text-center">
-          <h2 className="font-display text-3xl font-black uppercase md:text-5xl">
-            Fez sentido para você? <span className="text-primary">Conte o que precisa.</span>
-          </h2>
-          <ul className="mx-auto mt-10 grid max-w-2xl gap-3 rounded-md bg-ink-surface p-6 text-left text-ink-muted shadow-surface sm:grid-cols-2 sm:p-8">
-            {[
-              "Sem compromisso: ver o material não obriga a contratar.",
-              "Resposta em até 24h pelo WhatsApp.",
-              "Preço apresentado ao final do orçamento, conforme o serviço.",
-              "Atendimento em Belém e Ananindeua.",
-            ].map((t) => (
-              <li key={t} className="flex gap-3">
-                <span className="mt-2 h-2 w-2 shrink-0 bg-primary" />
-                <span>{t}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-12 flex flex-col justify-center gap-3 sm:flex-row">
-            <CtaButton href={site.formUrl}>Preencher formulário de demanda</CtaButton>
-            <CtaButton href={wa} variant="outline">
-              Falar no WhatsApp
-            </CtaButton>
-          </div>
-        </div>
-      </section>
+      <ContatoSection
+        titulo={
+          <>
+            Vamos conversar? <span className="text-primary">Conte o que precisa.</span>
+          </>
+        }
+        mensagemWhatsapp="Olá! Vi o site da Tríade e quero saber mais."
+      />
 
       <SiteFooter />
     </div>
